@@ -20,7 +20,7 @@ repos:
         args: [--ignore-gitleaks-allow]
 
   - repo: https://github.com/semgrep/pre-commit
-    rev: 14ad2383dd6f19216cc78ba8ea1d4f607fc29df1 # frozen: v1.185.0
+    rev: a68c2d451e989be0cfbe8234b6b1a9ea17424a0d # frozen: v1.186.0
     hooks:
       - id: semgrep
         types_or: [yaml]
@@ -39,6 +39,6 @@ repos:
       - id: actionlint
 
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: 06a39750ec31860bb44f2acf67182c40016cd1e7 # frozen: v1.32.0
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
     hooks:
       - id: zizmor
