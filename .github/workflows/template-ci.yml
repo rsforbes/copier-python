@@ -384,7 +384,7 @@ jobs:
           fi
           echo "release=$docker_uv" >> "$GITHUB_OUTPUT"
       - name: Build and start the dev container
-        run: npx --yes @devcontainers/cli@0.90.0 up --workspace-folder "$RUNNER_TEMP/demo-project"
+        run: npx --yes @devcontainers/cli@0.91.0 up --workspace-folder "$RUNNER_TEMP/demo-project"
       - name: Check tools inside the container
         env:
           FLAVOR: ${{ matrix.flavor }}
@@ -395,7 +395,7 @@ jobs:
           # The script runs in the container's shell, so its $ must not
           # expand here.
           # shellcheck disable=SC2016
-          npx --yes @devcontainers/cli@0.90.0 exec --workspace-folder "$RUNNER_TEMP/demo-project" \
+          npx --yes @devcontainers/cli@0.91.0 exec --workspace-folder "$RUNNER_TEMP/demo-project" \
             env FLAVOR="$FLAVOR" PLATFORM="$PLATFORM" EXPECTED_UV="$EXPECTED_UV" bash -euc '
               claude --version
               test "$(uv --version | cut -d" " -f2)" = "$EXPECTED_UV"
