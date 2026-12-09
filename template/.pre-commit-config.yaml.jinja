@@ -42,7 +42,7 @@ repos:
   # require_serial: one Semgrep process for all files, instead of one per CPU
   # each fetching and compiling the rulesets.
   - repo: https://github.com/semgrep/pre-commit
-    rev: a68c2d451e989be0cfbe8234b6b1a9ea17424a0d # frozen: v1.186.0
+    rev: 5edb47f7049963d4aeee20b2d4843c2860a48112 # frozen: v1.187.0
     hooks:
       - id: semgrep
         types_or: [python, yaml, dockerfile]
@@ -83,7 +83,7 @@ repos:
   # schema (misspelled keys, wrong types), which Azure DevOps otherwise reports
   # only when the pipeline runs.
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: a76b92851fc9eede9f9bc4073eb55202f34eb0df # frozen: 0.39.0
+    rev: 5cd68003238a7d47422b94d96a5fa492667cc92c # frozen: 0.40.0
     hooks:
       - id: check-azure-pipelines
 [%- endif %]
