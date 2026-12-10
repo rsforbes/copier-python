@@ -7,10 +7,16 @@
 #   clean at merge can start failing with no commit at all.
 # - On push to main: keeps the Security tab current after each merge.
 #
-# Results are uploaded as SARIF, so findings appear in the repository's
-# Security > Code scanning tab with history, and close there once fixed.
-# Uploading happens here rather than in CI because pull requests from forks
-# get a read-only token that can't upload.
+# On a public repository, results are uploaded as SARIF, so findings appear
+# in the repository's Security > Code scanning tab with history, and close
+# there once fixed. Uploading happens here rather than in CI because pull
+# requests from forks get a read-only token that can't upload.
+#
+# On a private repository, code scanning needs GitHub Advanced Security, and
+# the upload is refused ("Resource not accessible by integration"). There each
+# job prints its findings in the run log instead and fails only when there
+# are findings. Each job asks the API for the repository's visibility, since a
+# scheduled run's event carries no repository.
 #
 # If a scheduled or push run fails, `report-failure` opens an issue (or
 # comments on the open one), so a failure on main doesn't go unseen. Fix it by
@@ -43,7 +49,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Can results go to code scanning?
+        id: where
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          visibility=$(gh api "repos/${GH_REPO}" --jq .visibility)
+          if [ "$visibility" = public ]; then
+            echo "upload=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "upload=false" >> "$GITHUB_OUTPUT"
+            echo "The repository is ${visibility}: code scanning is not available, so findings are printed in this log."
+          fi
       - name: Scan dependencies and Dockerfile
+        if: ${{ steps.where.outputs.upload == 'true' }}
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: fs
@@ -52,9 +72,20 @@ jobs:
           version: v0.76.2
           format: sarif
           output: trivy.sarif
+      # Without code scanning: the findings as a table in the log, failing
+      # only when there are findings (trivy.yaml's exit-code).
+      - name: Scan dependencies and Dockerfile, findings in the log
+        if: ${{ steps.where.outputs.upload != 'true' }}
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          trivy-config: trivy.yaml
+          version: v0.76.2
+          format: table
       # Upload even when the scan failed (findings exit 1) so they show up.
       - name: Upload to code scanning
-        if: ${{ !cancelled() && hashFiles('trivy.sarif') != '' }}
+        if: ${{ !cancelled() && steps.where.outputs.upload == 'true' && hashFiles('trivy.sarif') != '' }}
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: trivy.sarif
@@ -70,6 +101,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Can results go to code scanning?
+        id: where
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          visibility=$(gh api "repos/${GH_REPO}" --jq .visibility)
+          if [ "$visibility" = public ]; then
+            echo "upload=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "upload=false" >> "$GITHUB_OUTPUT"
+            echo "The repository is ${visibility}: code scanning is not available, so findings are printed in this log."
+          fi
       - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
         with:
           python-version: '[[ python_version ]]'
@@ -78,7 +122,9 @@ jobs:
       # Same Semgrep version, arguments, and files as the pre-commit hook (its
       # types_or applied to the tracked files, as pre-commit does), read from
       # .pre-commit-config.yaml so the two can't drift apart. Any parse error
-      # fails the step instead of running Semgrep with no rules.
+      # fails the step instead of running Semgrep with no rules. Findings are
+      # printed in the log as text either way (the SARIF file is a copy), and
+      # the hook's --error fails the step only when there are findings.
       - name: Scan
         run: |
           uv run --frozen --only-dev python - <<'EOF'
@@ -120,7 +166,7 @@ jobs:
           os.execvp(cmd[0], cmd)
           EOF
       - name: Upload to code scanning
-        if: ${{ !cancelled() && hashFiles('semgrep.sarif') != '' }}
+        if: ${{ !cancelled() && steps.where.outputs.upload == 'true' && hashFiles('semgrep.sarif') != '' }}
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: semgrep.sarif
@@ -145,7 +191,7 @@ jobs:
           title="Security scan failing on main"
           body="The \`Security\` workflow failed on a ${EVENT} run: ${RUN_URL}
 
-          Findings are in the run log and under Security > Code scanning. Fix by upgrading the flagged package (\`uv lock --upgrade-package <name>\`), fixing the code, or recording an accepted risk (see CONTRIBUTING.md). Close this issue once the workflow passes again."
+          Findings are in the run log, and under Security > Code scanning when the repository is public. Fix by upgrading the flagged package (\`uv lock --upgrade-package <name>\`), fixing the code, or recording an accepted risk (see CONTRIBUTING.md). Close this issue once the workflow passes again."
           existing=$(gh issue list --state open --search "\"${title}\" in:title" --json number --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body "$body"

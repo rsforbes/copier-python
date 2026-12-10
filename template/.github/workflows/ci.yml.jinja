@@ -22,8 +22,9 @@
 #   on findings the base branch lacks, so a newly published advisory doesn't
 #   fail every open PR at once.
 # Trivy and Semgrep also run weekly and on every push to main (security.yml),
-# which uploads their findings to the Security tab and opens an issue when a
-# run fails.
+# which uploads their findings to the Security tab on a public repository
+# (prints them in the run log on a private one) and opens an issue when a run
+# fails.
 #
 # Every action is pinned to a full commit SHA (tag in a trailing comment), not
 # a mutable tag: in March 2026 an attacker repointed 76 of trivy-action's 77

@@ -64,9 +64,11 @@ Trivy and Semgrep also run weekly and on every push to `main`
 ([Security](.github/workflows/security.yml) workflow), because new CVEs and
 updated Semgrep rules can turn up findings without any code change. These runs
 fail on every finding, so a new advisory turns `main` red instead of blocking
-unrelated pull requests. Their
-findings are listed under the repository's **Security > Code scanning** tab,
-and a failing run opens a "Security scan failing on main" issue.
+unrelated pull requests. On a public repository their
+findings are listed under the repository's **Security > Code scanning** tab;
+on a private one, where code scanning needs GitHub Advanced Security, they are
+printed in the run's log instead. A failing run opens a "Security scan failing
+on main" issue.
 [%- else %]
 
 The whole pipeline ([`azure-pipelines.yml`](azure-pipelines.yml)) also runs
