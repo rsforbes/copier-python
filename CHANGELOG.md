@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.4.2](https://github.com/rsforbes/copier-python/compare/v0.4.1...v0.4.2) (2026-12-10)
+
+
+### Continuous Integration
+
+* **deps:** update dependency @devcontainers/cli to v0.91.0 ([#58](https://github.com/rsforbes/copier-python/issues/58)) ([4d1d5bd](https://github.com/rsforbes/copier-python/commit/4d1d5bd5d6dd30a4a474a2294a84e4a687439027))
+* **deps:** update dependency astral-sh/uv to v0.13.12 ([#64](https://github.com/rsforbes/copier-python/issues/64)) ([772ef2d](https://github.com/rsforbes/copier-python/commit/772ef2d2e2296dbf81f58da6e579f67f0c2b7977))
+* **deps:** update dependency astral-sh/uv to v0.13.9 ([#56](https://github.com/rsforbes/copier-python/issues/56)) ([11799a0](https://github.com/rsforbes/copier-python/commit/11799a012f2f88e78a3ce82ea2471e6eaec27e41))
+* **deps:** update dependency betterleaks/betterleaks to v1.10.1 ([#57](https://github.com/rsforbes/copier-python/issues/57)) ([76901ea](https://github.com/rsforbes/copier-python/commit/76901ead7bff44b00573e898c814d7a46e7d2b74))
+* **deps:** update dependency sigstore/cosign to v3.1.6 ([#65](https://github.com/rsforbes/copier-python/issues/65)) ([f87b9b2](https://github.com/rsforbes/copier-python/commit/f87b9b2d1e8fbecd37e1da0eff18628f69727d4f))
+* **deps:** update github actions ([#59](https://github.com/rsforbes/copier-python/issues/59)) ([61de3bd](https://github.com/rsforbes/copier-python/commit/61de3bd97e913d378ddd03b711f4258fd1df93d0))
+* **deps:** update github actions ([#66](https://github.com/rsforbes/copier-python/issues/66)) ([9b85272](https://github.com/rsforbes/copier-python/commit/9b852721e1a109846254dc58f29f7d62fe1a7b8e))
+* **deps:** update pre-commit hooks ([#60](https://github.com/rsforbes/copier-python/issues/60)) ([b81323d](https://github.com/rsforbes/copier-python/commit/b81323d6f9a3f8dc67647105f164977c6efe4582))
+* **deps:** update pre-commit hooks ([#67](https://github.com/rsforbes/copier-python/issues/67)) ([aae2397](https://github.com/rsforbes/copier-python/commit/aae23972f39832bb5f2d26bd5f48c184766233d1))
+* print scan findings in the log where code scanning upload is not available ([#63](https://github.com/rsforbes/copier-python/issues/63)) ([0d07cab](https://github.com/rsforbes/copier-python/commit/0d07cabe31b844478dc3ccafca6572efbd58c88b))
+* run PR Title on pull_request, not pull_request_target ([#68](https://github.com/rsforbes/copier-python/issues/68)) ([c74b2d2](https://github.com/rsforbes/copier-python/commit/c74b2d244d996819cfd78e539901f0c37169aecc))
+* **security:** correct stale betterleaks comments ([#62](https://github.com/rsforbes/copier-python/issues/62)) ([69cd94c](https://github.com/rsforbes/copier-python/commit/69cd94c21a963ca2b5359956f03462974592fbd1))
+
 ## [0.4.1](https://github.com/rsforbes/copier-python/compare/v0.4.0...v0.4.1) (2026-11-19)
 
 
