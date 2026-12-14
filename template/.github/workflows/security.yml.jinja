@@ -69,7 +69,7 @@ jobs:
           scan-type: fs
           scan-ref: .
           trivy-config: trivy.yaml
-          version: v0.76.2
+          version: v0.77.0
           format: sarif
           output: trivy.sarif
       # Without code scanning: the findings as a table in the log, failing
@@ -81,7 +81,7 @@ jobs:
           scan-type: fs
           scan-ref: .
           trivy-config: trivy.yaml
-          version: v0.76.2
+          version: v0.77.0
           format: table
       # Upload even when the scan failed (findings exit 1) so they show up.
       - name: Upload to code scanning
