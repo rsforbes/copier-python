@@ -114,7 +114,7 @@ jobs:
             echo "upload=false" >> "$GITHUB_OUTPUT"
             echo "The repository is ${visibility}: code scanning is not available, so findings are printed in this log."
           fi
-      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '[[ python_version ]]'
       - name: Install dependencies
